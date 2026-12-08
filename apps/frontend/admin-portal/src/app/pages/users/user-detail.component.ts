@@ -194,8 +194,8 @@ import { SystemOptionsService } from '../../core/services/system-options.service
             <div class="add-form">
               <div class="form-row">
                 <div class="form-field">
-                  <label class="form-label">Provider</label>
-                  <select class="form-input" [(ngModel)]="newProvider">
+                  <label class="form-label" for="new-account-provider">Provider</label>
+                  <select id="new-account-provider" class="form-input" [(ngModel)]="newProvider">
                     <option value="">Select provider...</option>
                     @for (p of providers; track p) {
                       <option [value]="p">{{ p }}</option>
@@ -203,12 +203,12 @@ import { SystemOptionsService } from '../../core/services/system-options.service
                   </select>
                 </div>
                 <div class="form-field">
-                  <label class="form-label">External User ID</label>
-                  <input class="form-input" type="text" [(ngModel)]="newExternalUserId" placeholder="e.g. 7045335" />
+                  <label class="form-label" for="new-account-external-id">External User ID</label>
+                  <input id="new-account-external-id" class="form-input" type="text" [(ngModel)]="newExternalUserId" placeholder="e.g. 7045335" />
                 </div>
                 <div class="form-field">
-                  <label class="form-label">Username (optional)</label>
-                  <input class="form-input" type="text" [(ngModel)]="newExternalUserName" placeholder="e.g. mschilling" />
+                  <label class="form-label" for="new-account-username">Username (optional)</label>
+                  <input id="new-account-username" class="form-input" type="text" [(ngModel)]="newExternalUserName" placeholder="e.g. mschilling" />
                 </div>
               </div>
               <div class="form-actions">

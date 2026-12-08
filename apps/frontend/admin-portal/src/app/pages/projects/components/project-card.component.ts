@@ -6,7 +6,14 @@ import { ProjectSummaryDto } from '@codeheroes/types';
   standalone: true,
   imports: [],
   template: `
-    <div class="card" (click)="viewClick.emit()">
+    <div
+      class="card"
+      role="button"
+      tabindex="0"
+      (click)="viewClick.emit()"
+      (keydown.enter)="viewClick.emit()"
+      (keydown.space)="$event.preventDefault(); viewClick.emit()"
+    >
       <div class="card-top">
         <div class="card-icon">{{ project().name.charAt(0).toUpperCase() }}</div>
       </div>

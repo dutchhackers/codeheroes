@@ -10,9 +10,17 @@ import { switchMap } from 'rxjs';
   standalone: true,
   imports: [SuiButtonComponent],
   template: `
-    <div class="modal-overlay" (click)="closed.emit()">
-      <div class="modal-card" (click)="$event.stopPropagation()">
-        <h2 class="modal-title">Link to Project</h2>
+    <div
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="link-to-project-title"
+      tabindex="-1"
+      (click)="$event.target === $event.currentTarget && closed.emit()"
+      (keydown.escape)="closed.emit()"
+    >
+      <div class="modal-card">
+        <h2 id="link-to-project-title" class="modal-title">Link to Project</h2>
         <p class="modal-subtitle">Link {{ event.repoFullName }} to an existing project</p>
 
         <div class="project-list">
@@ -25,7 +33,12 @@ import { switchMap } from 'rxjs';
               <div
                 class="project-option"
                 [class.project-option--selected]="selectedProjectId() === project.id"
+                role="button"
+                tabindex="0"
+                [attr.aria-pressed]="selectedProjectId() === project.id"
                 (click)="selectProject(project.id)"
+                (keydown.enter)="selectProject(project.id)"
+                (keydown.space)="$event.preventDefault(); selectProject(project.id)"
               >
                 <div class="project-option-name">{{ project.name }}</div>
                 @if (project.slug) {

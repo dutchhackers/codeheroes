@@ -11,23 +11,32 @@ import { switchMap } from 'rxjs';
   standalone: true,
   imports: [FormsModule, SuiButtonComponent],
   template: `
-    <div class="modal-overlay" (click)="closed.emit()">
-      <div class="modal-card" (click)="$event.stopPropagation()">
-        <h2 class="modal-title">Create Project</h2>
+    <div
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="create-project-title"
+      tabindex="-1"
+      (click)="$event.target === $event.currentTarget && closed.emit()"
+      (keydown.escape)="closed.emit()"
+    >
+      <div class="modal-card">
+        <h2 id="create-project-title" class="modal-title">Create Project</h2>
         <p class="modal-subtitle">Create a new project with {{ event.repoFullName }}</p>
 
         <div class="form-group">
-          <label class="form-label">Project Name *</label>
-          <input class="form-input" type="text" [(ngModel)]="projectName" (ngModelChange)="onNameChange($event)" placeholder="Project name" />
+          <label class="form-label" for="create-project-name">Project Name *</label>
+          <input id="create-project-name" class="form-input" type="text" [(ngModel)]="projectName" (ngModelChange)="onNameChange($event)" placeholder="Project name" />
         </div>
         <div class="form-group">
-          <label class="form-label">Slug *</label>
-          <input class="form-input" type="text" [(ngModel)]="slug" (ngModelChange)="slugManuallyEdited = true" placeholder="project-slug" />
+          <label class="form-label" for="create-project-slug">Slug *</label>
+          <input id="create-project-slug" class="form-input" type="text" [(ngModel)]="slug" (ngModelChange)="slugManuallyEdited = true" placeholder="project-slug" />
           <span class="form-hint">Lowercase alphanumeric with hyphens</span>
         </div>
         <div class="form-group">
-          <label class="form-label">Description</label>
+          <label class="form-label" for="create-project-description">Description</label>
           <textarea
+            id="create-project-description"
             class="form-input form-textarea"
             [(ngModel)]="description"
             placeholder="Project description (optional)"

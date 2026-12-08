@@ -87,7 +87,7 @@ import { EditProjectModalComponent } from './components/edit-project-modal.compo
     @if (editingProject()) {
       <admin-edit-project-modal
         [project]="editingProject()!"
-        (cancel)="closeEditModal()"
+        (cancelled)="closeEditModal()"
         (save)="saveProject($event)"
       />
     }
