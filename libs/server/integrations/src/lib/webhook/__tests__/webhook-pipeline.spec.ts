@@ -1,4 +1,4 @@
-import type { Request, Response } from 'firebase-functions/v2/https';
+import type { HttpsRequest as Request, HttpsResponse as Response } from '@codeheroes/common';
 
 // Mock dependencies before imports
 const mockStoreRawWebhook = jest.fn().mockResolvedValue(undefined);
