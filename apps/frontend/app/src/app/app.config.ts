@@ -1,5 +1,5 @@
-import { ApplicationConfig, ENVIRONMENT_INITIALIZER, inject, isDevMode, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { ApplicationConfig, provideAppInitializer, ENVIRONMENT_INITIALIZER, inject, isDevMode, provideZoneChangeDetection } from '@angular/core';
+import { provideRouter, withComponentInputBinding, withNavigationErrorHandler } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
@@ -9,6 +9,7 @@ import { getAnalytics, provideAnalytics, ScreenTrackingService } from '@angular/
 
 import { environment } from '../environments/environment';
 import { appRoutes } from './app.routes';
+import { clearChunkReloadOnNavigationEnd, recoverFromChunkLoadError } from './core/chunk-load-recovery';
 
 // Track emulator connections to prevent multiple calls
 let authEmulatorConnected = false;
@@ -17,7 +18,12 @@ let firestoreEmulatorConnected = false;
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(appRoutes, withComponentInputBinding()),
+    provideRouter(
+      appRoutes,
+      withComponentInputBinding(),
+      withNavigationErrorHandler((event) => recoverFromChunkLoadError(event)),
+    ),
+    provideAppInitializer(() => clearChunkReloadOnNavigationEnd()),
     provideHttpClient(withXhr()),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
