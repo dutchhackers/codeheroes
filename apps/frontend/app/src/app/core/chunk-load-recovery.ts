@@ -30,25 +30,48 @@ export function isChunkLoadError(error: unknown): boolean {
  */
 export function recoverFromChunkLoadError(
   event: NavigationError,
-  storage: ReloadStorage = sessionStorage,
+  storage: ReloadStorage | null = sessionStorageOrNull(),
   navigate: (url: string) => void = (url) => window.location.assign(url),
 ): boolean {
-  if (!isChunkLoadError(event.error)) {
+  if (!isChunkLoadError(event.error) || !storage) {
     return false;
   }
 
-  if (storage.getItem(RELOAD_KEY) === event.url) {
+  try {
+    if (storage.getItem(RELOAD_KEY) === event.url) {
+      return false;
+    }
+    storage.setItem(RELOAD_KEY, event.url);
+  } catch {
+    // Without a place to remember the attempt, a reload could loop: leave the error alone.
     return false;
   }
 
-  storage.setItem(RELOAD_KEY, event.url);
   navigate(event.url);
   return true;
 }
 
 /** Forgets the last reload attempt once a navigation succeeds, so a later deploy is recovered too. */
-export function clearChunkReloadOnNavigationEnd(storage: ReloadStorage = sessionStorage): void {
+export function clearChunkReloadOnNavigationEnd(storage: ReloadStorage | null = sessionStorageOrNull()): void {
+  if (!storage) {
+    return;
+  }
   inject(Router)
     .events.pipe(filter((event) => event instanceof NavigationEnd))
-    .subscribe(() => storage.removeItem(RELOAD_KEY));
+    .subscribe(() => {
+      try {
+        storage.removeItem(RELOAD_KEY);
+      } catch {
+        // Storage became unavailable; the recovery is optional, so navigation carries on.
+      }
+    });
+}
+
+/** `sessionStorage` itself throws when the browser blocks storage; the recovery is then skipped. */
+function sessionStorageOrNull(): ReloadStorage | null {
+  try {
+    return window.sessionStorage;
+  } catch {
+    return null;
+  }
 }

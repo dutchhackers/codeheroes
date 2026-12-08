@@ -55,6 +55,21 @@ describe('recoverFromChunkLoadError', () => {
     expect(navigate).toHaveBeenCalledTimes(1);
   });
 
+  it('does nothing when storage is unavailable or throws', () => {
+    const navigate = jest.fn();
+    const throwing = {
+      getItem: () => {
+        throw new DOMException('blocked', 'SecurityError');
+      },
+      setItem: jest.fn(),
+      removeItem: jest.fn(),
+    };
+
+    expect(recoverFromChunkLoadError(new NavigationError(1, '/projects', chunkError), null, navigate)).toBe(false);
+    expect(recoverFromChunkLoadError(new NavigationError(1, '/projects', chunkError), throwing, navigate)).toBe(false);
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
   it('leaves other navigation errors alone', () => {
     const navigate = jest.fn();
 
