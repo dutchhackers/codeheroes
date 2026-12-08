@@ -4,8 +4,16 @@ import { Component, input, output, ChangeDetectionStrategy } from '@angular/core
   selector: 'app-level-up-celebration',
   standalone: true,
   template: `
-    <div class="overlay" (click)="dismissed.emit()" role="dialog" aria-label="Level up celebration">
-      <div class="celebration-card" (click)="$event.stopPropagation()">
+    <div
+      class="overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Level up celebration"
+      tabindex="-1"
+      (click)="$event.target === $event.currentTarget && dismissed.emit()"
+      (keydown.escape)="dismissed.emit()"
+    >
+      <div class="celebration-card">
         <div class="glow-ring"></div>
         <div class="level-badge">
           <span class="level-number">{{ level() }}</span>

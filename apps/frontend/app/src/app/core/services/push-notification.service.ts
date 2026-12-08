@@ -1,5 +1,5 @@
 import { inject, Injectable, OnDestroy } from '@angular/core';
-import { Auth, user } from '@angular/fire/auth';
+import { Auth } from '@angular/fire/auth';
 import { doc, Firestore, getDoc, updateDoc } from '@angular/fire/firestore';
 import { collection, query, where, getDocs } from '@angular/fire/firestore';
 import { getMessaging, getToken, deleteToken, onMessage, Messaging } from 'firebase/messaging';
@@ -13,7 +13,6 @@ import { Collections } from '@codeheroes/types';
 export class PushNotificationService implements OnDestroy {
   readonly #auth = inject(Auth);
   readonly #firestore = inject(Firestore);
-  readonly #authUser$ = user(this.#auth);
 
   #messaging: Messaging | null = null;
   #currentToken: string | null = null;

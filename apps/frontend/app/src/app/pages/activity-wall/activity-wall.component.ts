@@ -1,6 +1,5 @@
 import { Component, inject, signal, computed, HostListener, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { QueryDocumentSnapshot, DocumentData } from '@angular/fire/firestore';
 import { Activity } from '@codeheroes/types';
 import { ActivityFeedService, LoadMoreResult } from '../../core/services/activity-feed.service';
 import { UserCacheService } from '../../core/services/user-cache.service';
@@ -241,7 +240,6 @@ export class ActivityWallComponent implements OnInit, OnDestroy {
   #activitiesSubscription: Subscription | null = null;
   #authSubscription: Subscription | null = null;
   #isLoadingData = false;
-  #lastDoc: QueryDocumentSnapshot<DocumentData> | null = null;
 
   #activities = signal<Activity[]>([]);
   #olderActivities = signal<Activity[]>([]);

@@ -77,7 +77,7 @@ export class OnboardingService {
     return this.#settingsService.updateSettings(userId, { onboardingDismissed: true });
   }
 
-  connectGitHub(returnPath: string = '/onboarding') {
+  connectGitHub(returnPath = '/onboarding') {
     const clientId = environment.githubOAuthClientId;
     if (!clientId) return;
 

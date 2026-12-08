@@ -15,6 +15,8 @@ interface BadgeDisplay {
   standalone: true,
   imports: [DatePipe],
   template: `
+    <!-- Escape is handled by the document:keydown.escape listener below, so it also works before focus enters the dialog. -->
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
     <div
       class="modal-backdrop"
       (click)="onBackdropClick($event)"
@@ -23,7 +25,7 @@ interface BadgeDisplay {
       aria-labelledby="badges-modal-title"
       tabindex="-1"
     >
-      <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-content">
         <div class="modal-header">
           @if (selectedBadge()) {
             <button type="button" class="back-button" (click)="clearSelection()" aria-label="Back to all badges">
