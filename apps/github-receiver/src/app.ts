@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import type { Request, Response } from 'firebase-functions/v2/https';
 import { processWebhook } from '@codeheroes/integrations';
 
 export const App = async (req: Request, res: Response): Promise<void> => {

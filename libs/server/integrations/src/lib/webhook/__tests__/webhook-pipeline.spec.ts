@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import type { Request, Response } from 'firebase-functions/v2/https';
 
 // Mock dependencies before imports
 const mockStoreRawWebhook = jest.fn().mockResolvedValue(undefined);
