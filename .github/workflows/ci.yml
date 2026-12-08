@@ -51,6 +51,12 @@ jobs:
       - name: Setup Firebase
         run: npm run setup
 
+      - name: Lint
+        uses: mansagroup/nrwl-nx-action@v3
+        with:
+          targets: lint
+          all: 'true'
+
       - name: Test apps
         uses: mansagroup/nrwl-nx-action@v3
         with:
