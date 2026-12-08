@@ -1,4 +1,6 @@
-import { NavigationError } from '@angular/router';
+import { inject } from '@angular/core';
+import { NavigationEnd, NavigationError, Router } from '@angular/router';
+import { filter } from 'rxjs';
 
 /**
  * Messages browsers use when a lazy chunk cannot be fetched: Chromium, Firefox, Safari and
@@ -9,8 +11,7 @@ const CHUNK_LOAD_ERROR =
 
 const RELOAD_KEY = 'codeheroes:chunk-reload';
 
-/** A second failure for the same URL within this window is not retried, to avoid a reload loop. */
-const RELOAD_WINDOW_MS = 10_000;
+type ReloadStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 export function isChunkLoadError(error: unknown): boolean {
   const message = error instanceof Error ? error.message : typeof error === 'string' ? error : '';
@@ -22,36 +23,32 @@ export function isChunkLoadError(error: unknown): boolean {
  * no longer exist on the server. When a navigation fails on such a chunk, load the target URL
  * from the server once, so the user lands on the page they asked for, on the new version.
  *
+ * The attempt is remembered until a navigation succeeds (see `clearChunkReloadOnNavigationEnd`),
+ * so a chunk that is really missing fails once more and is then left alone instead of looping.
+ *
  * Returns true when a reload was started.
  */
 export function recoverFromChunkLoadError(
   event: NavigationError,
-  storage: Pick<Storage, 'getItem' | 'setItem'> = sessionStorage,
+  storage: ReloadStorage = sessionStorage,
   navigate: (url: string) => void = (url) => window.location.assign(url),
-  now: number = Date.now(),
 ): boolean {
   if (!isChunkLoadError(event.error)) {
     return false;
   }
 
-  const previous = parseAttempt(storage.getItem(RELOAD_KEY));
-  if (previous && previous.url === event.url && now - previous.at < RELOAD_WINDOW_MS) {
+  if (storage.getItem(RELOAD_KEY) === event.url) {
     return false;
   }
 
-  storage.setItem(RELOAD_KEY, JSON.stringify({ url: event.url, at: now }));
+  storage.setItem(RELOAD_KEY, event.url);
   navigate(event.url);
   return true;
 }
 
-function parseAttempt(value: string | null): { url: string; at: number } | null {
-  if (!value) {
-    return null;
-  }
-  try {
-    const parsed = JSON.parse(value);
-    return typeof parsed?.url === 'string' && typeof parsed?.at === 'number' ? parsed : null;
-  } catch {
-    return null;
-  }
+/** Forgets the last reload attempt once a navigation succeeds, so a later deploy is recovered too. */
+export function clearChunkReloadOnNavigationEnd(storage: ReloadStorage = sessionStorage): void {
+  inject(Router)
+    .events.pipe(filter((event) => event instanceof NavigationEnd))
+    .subscribe(() => storage.removeItem(RELOAD_KEY));
 }

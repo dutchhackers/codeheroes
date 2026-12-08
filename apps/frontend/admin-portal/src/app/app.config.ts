@@ -1,4 +1,4 @@
-import { ApplicationConfig, ENVIRONMENT_INITIALIZER, inject, provideZoneChangeDetection } from '@angular/core';
+import { ApplicationConfig, provideAppInitializer, ENVIRONMENT_INITIALIZER, inject, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withNavigationErrorHandler } from '@angular/router';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
@@ -13,7 +13,7 @@ import { CanvasRenderer } from 'echarts/renderers';
 
 import { environment } from '../environments/environment';
 import { appRoutes } from './app.routes';
-import { recoverFromChunkLoadError } from './core/chunk-load-recovery';
+import { clearChunkReloadOnNavigationEnd, recoverFromChunkLoadError } from './core/chunk-load-recovery';
 
 echarts.use([LineChart, BarChart, GridComponent, LegendComponent, TooltipComponent, CanvasRenderer]);
 
@@ -27,6 +27,7 @@ export const appConfig: ApplicationConfig = {
       withComponentInputBinding(),
       withNavigationErrorHandler((event) => recoverFromChunkLoadError(event)),
     ),
+    provideAppInitializer(() => clearChunkReloadOnNavigationEnd()),
     provideHttpClient(withXhr()),
     provideEchartsCore({ echarts }),
     provideFirebaseApp(() => initializeApp(environment.firebase)),

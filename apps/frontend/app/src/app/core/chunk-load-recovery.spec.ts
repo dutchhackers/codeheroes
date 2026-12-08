@@ -1,5 +1,7 @@
-import { NavigationError } from '@angular/router';
-import { isChunkLoadError, recoverFromChunkLoadError } from './chunk-load-recovery';
+import { TestBed } from '@angular/core/testing';
+import { NavigationEnd, NavigationError, Router } from '@angular/router';
+import { Subject } from 'rxjs';
+import { clearChunkReloadOnNavigationEnd, isChunkLoadError, recoverFromChunkLoadError } from './chunk-load-recovery';
 
 class MemoryStorage {
   #items = new Map<string, string>();
@@ -8,6 +10,9 @@ class MemoryStorage {
   }
   setItem(key: string, value: string): void {
     this.#items.set(key, value);
+  }
+  removeItem(key: string): void {
+    this.#items.delete(key);
   }
 }
 
@@ -31,35 +36,23 @@ describe('isChunkLoadError', () => {
 
 describe('recoverFromChunkLoadError', () => {
   it('loads the target URL once when a chunk fails to load', () => {
-    const storage = new MemoryStorage();
     const navigate = jest.fn();
 
-    const reloaded = recoverFromChunkLoadError(new NavigationError(1, '/projects', chunkError), storage, navigate, 1_000);
+    const reloaded = recoverFromChunkLoadError(new NavigationError(1, '/projects', chunkError), new MemoryStorage(), navigate);
 
     expect(reloaded).toBe(true);
     expect(navigate).toHaveBeenCalledWith('/projects');
   });
 
-  it('does not reload again for the same URL right after a reload', () => {
+  it('does not reload the same URL again before a navigation has succeeded, however long it takes', () => {
     const storage = new MemoryStorage();
     const navigate = jest.fn();
 
-    recoverFromChunkLoadError(new NavigationError(1, '/projects', chunkError), storage, navigate, 1_000);
-    const reloaded = recoverFromChunkLoadError(new NavigationError(2, '/projects', chunkError), storage, navigate, 3_000);
+    recoverFromChunkLoadError(new NavigationError(1, '/projects', chunkError), storage, navigate);
+    const reloaded = recoverFromChunkLoadError(new NavigationError(2, '/projects', chunkError), storage, navigate);
 
     expect(reloaded).toBe(false);
     expect(navigate).toHaveBeenCalledTimes(1);
-  });
-
-  it('reloads again for a later deploy', () => {
-    const storage = new MemoryStorage();
-    const navigate = jest.fn();
-
-    recoverFromChunkLoadError(new NavigationError(1, '/projects', chunkError), storage, navigate, 1_000);
-    const reloaded = recoverFromChunkLoadError(new NavigationError(2, '/projects', chunkError), storage, navigate, 60_000);
-
-    expect(reloaded).toBe(true);
-    expect(navigate).toHaveBeenCalledTimes(2);
   });
 
   it('leaves other navigation errors alone', () => {
@@ -73,5 +66,22 @@ describe('recoverFromChunkLoadError', () => {
 
     expect(reloaded).toBe(false);
     expect(navigate).not.toHaveBeenCalled();
+  });
+});
+
+describe('clearChunkReloadOnNavigationEnd', () => {
+  it('lets a later deploy be recovered after a navigation succeeded', () => {
+    const events = new Subject<unknown>();
+    TestBed.configureTestingModule({ providers: [{ provide: Router, useValue: { events } }] });
+    const storage = new MemoryStorage();
+    const navigate = jest.fn();
+    TestBed.runInInjectionContext(() => clearChunkReloadOnNavigationEnd(storage));
+
+    recoverFromChunkLoadError(new NavigationError(1, '/projects', chunkError), storage, navigate);
+    events.next(new NavigationEnd(2, '/projects', '/projects'));
+    const reloaded = recoverFromChunkLoadError(new NavigationError(3, '/projects', chunkError), storage, navigate);
+
+    expect(reloaded).toBe(true);
+    expect(navigate).toHaveBeenCalledTimes(2);
   });
 });
