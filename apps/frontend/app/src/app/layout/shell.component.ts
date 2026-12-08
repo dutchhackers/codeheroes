@@ -178,6 +178,9 @@ export class ShellComponent implements OnInit, OnDestroy {
       this.#updateSubscription = this.#swUpdate.versionUpdates
         .pipe(filter((event): event is VersionReadyEvent => event.type === 'VERSION_READY'))
         .subscribe(() => this.updateAvailable.set(true));
+      // The service worker cannot serve this version any more (e.g. its files were removed by a
+      // deploy): the same banner asks the user to reload.
+      this.#updateSubscription.add(this.#swUpdate.unrecoverable.subscribe(() => this.updateAvailable.set(true)));
 
       // Periodic update check every 30 minutes
       this.#updateCheckInterval = setInterval(

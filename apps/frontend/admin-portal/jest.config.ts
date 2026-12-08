@@ -2,6 +2,8 @@ module.exports = {
   displayName: 'admin-portal',
   preset: '../../../jest.preset.js',
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
+  // src/environments/environment.test.ts is the 'test' build configuration, not a test suite.
+  testPathIgnorePatterns: ['/node_modules/', '<rootDir>/src/environments/'],
   coverageDirectory: '../../../coverage/apps/frontend/admin-portal',
   transform: {
     '^.+\\.(ts|mjs|js|html)$': [
