@@ -48,7 +48,7 @@ export class ProgressionResetter {
    */
   private async deleteCollectionBatched(collectionRef: CollectionReference): Promise<number> {
     let deleted = 0;
-    let query = collectionRef.limit(this.batchSize);
+    const query = collectionRef.limit(this.batchSize);
     let snapshot = await query.get();
 
     while (!snapshot.empty) {

@@ -44,7 +44,7 @@ export function loadConfig(): Config {
         return config;
       } catch (error) {
         if (error instanceof SyntaxError) {
-          throw new Error(`Invalid JSON in config file: ${configPath}`);
+          throw new Error(`Invalid JSON in config file: ${configPath}`, { cause: error });
         }
         throw error;
       }

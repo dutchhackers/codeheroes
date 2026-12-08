@@ -9,6 +9,9 @@ module.exports = [
         'error',
         {
           ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs}'],
+          // Only the Request/Response types come from express; the runtime
+          // objects are handed in by firebase-functions.
+          ignoredDependencies: ['express'],
         },
       ],
     },

@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import type { Request, Response } from 'express';
 import { DatabaseService, logger, WebhookService, UnmatchedEventRepository, DatabaseInstance } from '@codeheroes/common';
 import { CreateEventInput, EventService } from '@codeheroes/event';
 import { ConnectedAccountProvider } from '@codeheroes/types';
