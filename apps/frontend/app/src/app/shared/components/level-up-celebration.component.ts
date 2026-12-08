@@ -1,4 +1,4 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, ElementRef, input, output, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, input, output, viewChild } from '@angular/core';
 
 @Component({
   selector: 'app-level-up-celebration',
@@ -144,7 +144,23 @@ export class LevelUpCelebrationComponent {
   private readonly overlay = viewChild.required<ElementRef<HTMLElement>>('overlay');
 
   constructor() {
+    let previous: HTMLElement | null = null;
+    let overlay: HTMLElement | null = null;
+
     // Move focus into the dialog so Escape dismisses it without the user tabbing in first.
-    afterNextRender(() => this.overlay().nativeElement.focus({ preventScroll: true }));
+    afterNextRender(() => {
+      previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      overlay = this.overlay().nativeElement;
+      overlay.focus({ preventScroll: true });
+    });
+
+    // Give focus back to the control that had it, unless the user has moved on since.
+    inject(DestroyRef).onDestroy(() => {
+      const active = document.activeElement;
+      const focusStillInDialog = !active || active === document.body || !!overlay?.contains(active);
+      if (previous?.isConnected && focusStillInDialog) {
+        previous.focus({ preventScroll: true });
+      }
+    });
   }
 }
