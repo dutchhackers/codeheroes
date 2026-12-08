@@ -2,14 +2,16 @@ import { Component, input, output, OnInit, ChangeDetectionStrategy } from '@angu
 import { FormsModule } from '@angular/forms';
 import { SuiButtonComponent } from '@stride-ui/components';
 import { ProjectSummaryDto } from '@codeheroes/types';
+import { FocusOnOpenDirective } from '../../../shared/focus-on-open.directive';
 
 @Component({
   selector: 'admin-edit-project-modal',
   standalone: true,
-  imports: [FormsModule, SuiButtonComponent],
+  imports: [FormsModule, SuiButtonComponent, FocusOnOpenDirective],
   template: `
     <div
       class="overlay"
+      adminFocusOnOpen
       role="dialog"
       aria-modal="true"
       aria-labelledby="edit-project-title"

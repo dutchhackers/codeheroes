@@ -25,8 +25,8 @@ import { buildActivityDescription } from '../core/utils/activity-description.uti
       tabindex="0"
       role="button"
       (click)="selectActivity.emit(activity())"
-      (keydown.enter)="selectActivity.emit(activity())"
-      (keydown.space)="$event.preventDefault(); selectActivity.emit(activity())"
+      (keydown.enter)="onCardKey($event)"
+      (keydown.space)="onCardKey($event)"
     >
       <!-- Main content area -->
       <div class="activity-content">
@@ -471,6 +471,15 @@ export class ActivityItemComponent {
     }
     return 0;
   });
+
+  /** Enter and Space select the card only when the card itself has focus, not one of its profile links. */
+  onCardKey(event: Event) {
+    if (event.target !== event.currentTarget) {
+      return;
+    }
+    event.preventDefault();
+    this.selectActivity.emit(this.activity());
+  }
 
   navigateToProfile(event: Event) {
     event.stopPropagation();

@@ -5,14 +5,16 @@ import { UnmatchedEvent } from '@codeheroes/types';
 import { ProjectsService } from '../../../core/services/projects.service';
 import { UnmatchedEventsService } from '../../../core/services/unmatched-events.service';
 import { switchMap } from 'rxjs';
+import { FocusOnOpenDirective } from '../../../shared/focus-on-open.directive';
 
 @Component({
   selector: 'admin-create-project-modal',
   standalone: true,
-  imports: [FormsModule, SuiButtonComponent],
+  imports: [FormsModule, SuiButtonComponent, FocusOnOpenDirective],
   template: `
     <div
       class="modal-overlay"
+      adminFocusOnOpen
       role="dialog"
       aria-modal="true"
       aria-labelledby="create-project-title"

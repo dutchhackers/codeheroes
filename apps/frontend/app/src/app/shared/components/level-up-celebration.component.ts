@@ -1,10 +1,11 @@
-import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, ElementRef, input, output, viewChild } from '@angular/core';
 
 @Component({
   selector: 'app-level-up-celebration',
   standalone: true,
   template: `
     <div
+      #overlay
       class="overlay"
       role="dialog"
       aria-modal="true"
@@ -28,6 +29,7 @@ import { Component, input, output, ChangeDetectionStrategy } from '@angular/core
   styles: [
     `
       .overlay {
+        outline: none;
         position: fixed;
         inset: 0;
         z-index: 200;
@@ -138,4 +140,11 @@ import { Component, input, output, ChangeDetectionStrategy } from '@angular/core
 export class LevelUpCelebrationComponent {
   level = input.required<number>();
   dismissed = output<void>();
+
+  private readonly overlay = viewChild.required<ElementRef<HTMLElement>>('overlay');
+
+  constructor() {
+    // Move focus into the dialog so Escape dismisses it without the user tabbing in first.
+    afterNextRender(() => this.overlay().nativeElement.focus({ preventScroll: true }));
+  }
 }

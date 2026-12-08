@@ -4,14 +4,16 @@ import { UnmatchedEvent, ProjectSummaryDto } from '@codeheroes/types';
 import { ProjectsService } from '../../../core/services/projects.service';
 import { UnmatchedEventsService } from '../../../core/services/unmatched-events.service';
 import { switchMap } from 'rxjs';
+import { FocusOnOpenDirective } from '../../../shared/focus-on-open.directive';
 
 @Component({
   selector: 'admin-link-to-project-modal',
   standalone: true,
-  imports: [SuiButtonComponent],
+  imports: [SuiButtonComponent, FocusOnOpenDirective],
   template: `
     <div
       class="modal-overlay"
+      adminFocusOnOpen
       role="dialog"
       aria-modal="true"
       aria-labelledby="link-to-project-title"

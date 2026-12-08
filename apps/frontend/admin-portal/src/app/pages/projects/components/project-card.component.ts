@@ -11,8 +11,8 @@ import { ProjectSummaryDto } from '@codeheroes/types';
       role="button"
       tabindex="0"
       (click)="viewClick.emit()"
-      (keydown.enter)="viewClick.emit()"
-      (keydown.space)="$event.preventDefault(); viewClick.emit()"
+      (keydown.enter)="$event.target === $event.currentTarget && viewClick.emit()"
+      (keydown.space)="onCardSpace($event)"
     >
       <div class="card-top">
         <div class="card-icon">{{ project().name.charAt(0).toUpperCase() }}</div>
@@ -109,4 +109,13 @@ import { ProjectSummaryDto } from '@codeheroes/types';
 export class ProjectCardComponent {
   readonly project = input.required<ProjectSummaryDto>();
   readonly viewClick = output<void>();
+
+  /** Only the card itself reacts: Space on the inner "View details" button is that button's own click. */
+  onCardSpace(event: Event): void {
+    if (event.target !== event.currentTarget) {
+      return;
+    }
+    event.preventDefault();
+    this.viewClick.emit();
+  }
 }
