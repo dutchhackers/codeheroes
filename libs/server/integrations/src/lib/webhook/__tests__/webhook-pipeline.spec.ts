@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import type { HttpsRequest as Request, HttpsResponse as Response } from '@codeheroes/common';
 
 // Mock dependencies before imports
 const mockStoreRawWebhook = jest.fn().mockResolvedValue(undefined);
