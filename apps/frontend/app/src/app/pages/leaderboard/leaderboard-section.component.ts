@@ -49,7 +49,13 @@ import * as LeaderboardUtils from '../hq/utils/leaderboard.utils';
                   <span class="rank-number" [attr.aria-label]="'Rank ' + (i + 1)">#{{ i + 1 }}</span>
                 }
               </div>
-              <div class="user-profile profile-link" (click)="navigateToUser(entry.userId)">
+              <div
+                class="user-profile profile-link"
+                role="link"
+                tabindex="0"
+                (click)="navigateToUser(entry.userId)"
+                (keydown.enter)="navigateToUser(entry.userId)"
+              >
                 @if (entry.photoUrl) {
                   <img [src]="entry.photoUrl" [alt]="entry.displayName" class="user-avatar" loading="lazy" />
                 } @else {
@@ -81,7 +87,13 @@ import * as LeaderboardUtils from '../hq/utils/leaderboard.utils';
                   <span class="rank-number" [attr.aria-label]="'Rank ' + (i + 1)">#{{ i + 1 }}</span>
                 }
               </div>
-              <div class="user-profile profile-link" (click)="navigateToProject(entry.projectId)">
+              <div
+                class="user-profile profile-link"
+                role="link"
+                tabindex="0"
+                (click)="navigateToProject(entry.projectId)"
+                (keydown.enter)="navigateToProject(entry.projectId)"
+              >
                 <div class="project-avatar-placeholder">
                   {{ getInitials(entry.name) }}
                 </div>

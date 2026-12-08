@@ -1,11 +1,20 @@
-import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, input, output, viewChild } from '@angular/core';
 
 @Component({
   selector: 'app-level-up-celebration',
   standalone: true,
   template: `
-    <div class="overlay" (click)="dismissed.emit()" role="dialog" aria-label="Level up celebration">
-      <div class="celebration-card" (click)="$event.stopPropagation()">
+    <div
+      #overlay
+      class="overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Level up celebration"
+      tabindex="-1"
+      (click)="$event.target === $event.currentTarget && dismissed.emit()"
+      (keydown.escape)="dismissed.emit()"
+    >
+      <div class="celebration-card">
         <div class="glow-ring"></div>
         <div class="level-badge">
           <span class="level-number">{{ level() }}</span>
@@ -20,6 +29,7 @@ import { Component, input, output, ChangeDetectionStrategy } from '@angular/core
   styles: [
     `
       .overlay {
+        outline: none;
         position: fixed;
         inset: 0;
         z-index: 200;
@@ -130,4 +140,27 @@ import { Component, input, output, ChangeDetectionStrategy } from '@angular/core
 export class LevelUpCelebrationComponent {
   level = input.required<number>();
   dismissed = output<void>();
+
+  private readonly overlay = viewChild.required<ElementRef<HTMLElement>>('overlay');
+
+  constructor() {
+    let previous: HTMLElement | null = null;
+    let overlay: HTMLElement | null = null;
+
+    // Move focus into the dialog so Escape dismisses it without the user tabbing in first.
+    afterNextRender(() => {
+      previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      overlay = this.overlay().nativeElement;
+      overlay.focus({ preventScroll: true });
+    });
+
+    // Give focus back to the control that had it, unless the user has moved on since.
+    inject(DestroyRef).onDestroy(() => {
+      const active = document.activeElement;
+      const focusStillInDialog = !active || active === document.body || !!overlay?.contains(active);
+      if (previous?.isConnected && focusStillInDialog) {
+        previous.focus({ preventScroll: true });
+      }
+    });
+  }
 }

@@ -330,7 +330,9 @@ export class ShellComponent implements OnInit {
 
   ngOnInit(): void {
     this.#unmatchedEventsService.getSummary().subscribe({
-      error: () => {},
+      error: () => {
+        // The unmatched-events badge is best-effort: without a count it stays hidden.
+      },
     });
   }
 

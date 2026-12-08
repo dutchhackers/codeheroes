@@ -180,7 +180,7 @@ export function getMaxStaticLevel(): number {
 /**
  * Debug utility: Print level progression table
  */
-export function debugLevelTable(maxLevel: number = 80): void {
+export function debugLevelTable(maxLevel = 80): void {
   console.log('Level | XP Required | XP Delta | Title');
   console.log('------|-------------|----------|------');
 

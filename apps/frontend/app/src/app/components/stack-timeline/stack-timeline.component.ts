@@ -55,7 +55,13 @@ interface TimelineEvent {
             <!-- Event content -->
             <div class="flex-1 min-w-0 flex items-center gap-2">
               <span class="text-slate-500 text-xs">{{ event.formattedTime }}</span>
-              <span class="timeline-user-link text-slate-400 text-sm font-medium" (click)="navigateToProfile(event.activity.userId, $event)">{{ event.userInfo?.displayName || 'Unknown' }}</span>
+              <span
+                class="timeline-user-link text-slate-400 text-sm font-medium"
+                role="link"
+                tabindex="0"
+                (click)="navigateToProfile(event.activity.userId, $event)"
+                (keydown.enter)="navigateToProfile(event.activity.userId, $event)"
+                >{{ event.userInfo?.displayName || 'Unknown' }}</span>
               <span [class]="event.textColor" class="text-sm">{{ event.actionLabel }}</span>
               @if (!last) {
                 <!-- Subtle XP badge -->

@@ -5,28 +5,38 @@ import { UnmatchedEvent } from '@codeheroes/types';
 import { UsersService } from '../../../core/services/users.service';
 import { UnmatchedEventsService } from '../../../core/services/unmatched-events.service';
 import { switchMap } from 'rxjs';
+import { FocusOnOpenDirective } from '../../../shared/focus-on-open.directive';
 
 @Component({
   selector: 'admin-create-user-modal',
   standalone: true,
-  imports: [FormsModule, SuiButtonComponent],
+  imports: [FormsModule, SuiButtonComponent, FocusOnOpenDirective],
   template: `
-    <div class="modal-overlay" (click)="closed.emit()">
-      <div class="modal-card" (click)="$event.stopPropagation()">
-        <h2 class="modal-title">Create User</h2>
+    <div
+      class="modal-overlay"
+      adminFocusOnOpen
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="create-user-title"
+      tabindex="-1"
+      (click)="$event.target === $event.currentTarget && closed.emit()"
+      (keydown.escape)="closed.emit()"
+    >
+      <div class="modal-card">
+        <h2 id="create-user-title" class="modal-title">Create User</h2>
         <p class="modal-subtitle">Create a new user and link the external account</p>
 
         <div class="form-group">
-          <label class="form-label">Display Name *</label>
-          <input class="form-input" type="text" [(ngModel)]="displayName" placeholder="Display name" />
+          <label class="form-label" for="create-user-display-name">Display Name *</label>
+          <input id="create-user-display-name" class="form-input" type="text" [(ngModel)]="displayName" placeholder="Display name" />
         </div>
         <div class="form-group">
-          <label class="form-label">Email *</label>
-          <input class="form-input" type="email" [(ngModel)]="email" placeholder="Email address" />
+          <label class="form-label" for="create-user-email">Email *</label>
+          <input id="create-user-email" class="form-input" type="email" [(ngModel)]="email" placeholder="Email address" />
         </div>
         <div class="form-group">
-          <label class="form-label">Name *</label>
-          <input class="form-input" type="text" [(ngModel)]="name" placeholder="Full name" />
+          <label class="form-label" for="create-user-name">Name *</label>
+          <input id="create-user-name" class="form-input" type="text" [(ngModel)]="name" placeholder="Full name" />
         </div>
 
         @if (errorMsg()) {

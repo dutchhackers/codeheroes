@@ -25,8 +25,8 @@ import { buildActivityDescription } from '../core/utils/activity-description.uti
       tabindex="0"
       role="button"
       (click)="selectActivity.emit(activity())"
-      (keydown.enter)="selectActivity.emit(activity())"
-      (keydown.space)="$event.preventDefault(); selectActivity.emit(activity())"
+      (keydown.enter)="onCardKey($event)"
+      (keydown.space)="onCardKey($event)"
     >
       <!-- Main content area -->
       <div class="activity-content">
@@ -43,7 +43,14 @@ import { buildActivityDescription } from '../core/utils/activity-description.uti
 
         <!-- Avatar on LEFT (when icon is on right) -->
         @if (iconPosition() === 'right') {
-          <div class="activity-avatar-wrapper activity-avatar-link" (click)="navigateToProfile($event)">
+          <div
+            class="activity-avatar-wrapper activity-avatar-link"
+            role="link"
+            tabindex="0"
+            [attr.aria-label]="(userInfo()?.displayName || 'Unknown') + ' profile'"
+            (click)="navigateToProfile($event)"
+            (keydown.enter)="navigateToProfile($event)"
+          >
             @if (userInfo()?.photoUrl) {
               <div class="activity-avatar-container" [style.--border-color]="actionDisplay().borderColor">
                 <img
@@ -65,14 +72,27 @@ import { buildActivityDescription } from '../core/utils/activity-description.uti
         <div class="activity-text" [class]="actionDisplay().textColor">
           <p class="activity-description">
             <span class="activity-time">[{{ formattedTime() }}]</span>
-            <span class="activity-user activity-user-link" (click)="navigateToProfile($event)">{{ userInfo()?.displayName || 'UNKNOWN' }}</span>
+            <span
+              class="activity-user activity-user-link"
+              role="link"
+              tabindex="0"
+              (click)="navigateToProfile($event)"
+              (keydown.enter)="navigateToProfile($event)"
+              >{{ userInfo()?.displayName || 'UNKNOWN' }}</span>
             <span>{{ descriptionText() }}</span>
           </p>
         </div>
 
         <!-- Avatar on RIGHT (when icon is on left) -->
         @if (iconPosition() === 'left') {
-          <div class="activity-avatar-wrapper activity-avatar-link" (click)="navigateToProfile($event)">
+          <div
+            class="activity-avatar-wrapper activity-avatar-link"
+            role="link"
+            tabindex="0"
+            [attr.aria-label]="(userInfo()?.displayName || 'Unknown') + ' profile'"
+            (click)="navigateToProfile($event)"
+            (keydown.enter)="navigateToProfile($event)"
+          >
             @if (userInfo()?.photoUrl) {
               <div class="activity-avatar-container" [style.--border-color]="actionDisplay().borderColor">
                 <img
@@ -332,7 +352,7 @@ export class ActivityItemComponent {
   isNew = input<boolean>(false);
   selectActivity = output<Activity>();
 
-  constructor(private sanitizer: DomSanitizer) {}
+  readonly #sanitizer = inject(DomSanitizer);
 
   // Bot detection
   isBot = computed(() => this.userInfo()?.userType === 'bot');
@@ -351,7 +371,7 @@ export class ActivityItemComponent {
   });
 
   sanitizedIcon = computed((): SafeHtml => {
-    return this.sanitizer.bypassSecurityTrustHtml(this.actionDisplay().svgIcon);
+    return this.#sanitizer.bypassSecurityTrustHtml(this.actionDisplay().svgIcon);
   });
 
   // Badge-specific computed properties
@@ -451,6 +471,15 @@ export class ActivityItemComponent {
     }
     return 0;
   });
+
+  /** Enter and Space select the card only when the card itself has focus, not one of its profile links. */
+  onCardKey(event: Event) {
+    if (event.target !== event.currentTarget) {
+      return;
+    }
+    event.preventDefault();
+    this.selectActivity.emit(this.activity());
+  }
 
   navigateToProfile(event: Event) {
     event.stopPropagation();

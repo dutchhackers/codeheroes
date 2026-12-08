@@ -6,6 +6,9 @@
   "main": "./src/index.js",
   "types": "./src/index.d.ts",
   "dependencies": {
+    "@codeheroes/common": "*",
+    "@codeheroes/types": "*",
+    "firebase-admin": "^14.2.0",
     "tslib": "^2.3.0"
   }
 }

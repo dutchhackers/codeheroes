@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, OnDestroy, effect, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, effect, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { SuiButtonComponent } from '@stride-ui/components';
 import { AuthService } from '../../core/services/auth.service';
@@ -128,7 +128,7 @@ import { environment } from '../../../environments/environment';
     `,
   ],
 })
-export class LoginComponent implements OnInit {
+export class LoginComponent {
   readonly #auth = inject(AuthService);
   readonly #router = inject(Router);
 
@@ -145,8 +145,6 @@ export class LoginComponent implements OnInit {
       });
     }
   }
-
-  ngOnInit(): void {}
 
   async signIn(): Promise<void> {
     this.isSigningIn = true;

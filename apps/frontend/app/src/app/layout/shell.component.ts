@@ -181,14 +181,14 @@ export class ShellComponent implements OnInit, OnDestroy {
 
       // Periodic update check every 30 minutes
       this.#updateCheckInterval = setInterval(
-        () => this.#swUpdate.checkForUpdate().catch(() => {}),
+        () => this.#swUpdate.checkForUpdate().catch(() => undefined),
         30 * 60 * 1000,
       );
 
       // Check when user returns to the app (e.g. switching back from another tab/app)
       this.#visibilityHandler = () => {
         if (!document.hidden) {
-          this.#swUpdate.checkForUpdate().catch(() => {});
+          this.#swUpdate.checkForUpdate().catch(() => undefined);
         }
       };
       document.addEventListener('visibilitychange', this.#visibilityHandler);

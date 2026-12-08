@@ -2,13 +2,23 @@ import { Component, input, output, OnInit, ChangeDetectionStrategy } from '@angu
 import { FormsModule } from '@angular/forms';
 import { SuiButtonComponent } from '@stride-ui/components';
 import { ProjectSummaryDto } from '@codeheroes/types';
+import { FocusOnOpenDirective } from '../../../shared/focus-on-open.directive';
 
 @Component({
   selector: 'admin-edit-project-modal',
   standalone: true,
-  imports: [FormsModule, SuiButtonComponent],
+  imports: [FormsModule, SuiButtonComponent, FocusOnOpenDirective],
   template: `
-    <div class="overlay" (click)="onOverlayClick($event)">
+    <div
+      class="overlay"
+      adminFocusOnOpen
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="edit-project-title"
+      tabindex="-1"
+      (click)="onOverlayClick($event)"
+      (keydown.escape)="cancelled.emit()"
+    >
       <div class="modal">
         <div class="modal-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
@@ -16,7 +26,7 @@ import { ProjectSummaryDto } from '@codeheroes/types';
             <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
           </svg>
         </div>
-        <h2 class="modal-title">Edit project</h2>
+        <h2 id="edit-project-title" class="modal-title">Edit project</h2>
         <p class="modal-subtitle">Modify the project's details below</p>
 
         <label class="field-label" for="projectName">Name of project</label>
@@ -29,7 +39,7 @@ import { ProjectSummaryDto } from '@codeheroes/types';
         />
 
         <div class="modal-actions">
-          <sui-button variant="ghost" color="neutral" size="sm" (click)="cancel.emit()">
+          <sui-button variant="ghost" color="neutral" size="sm" (click)="cancelled.emit()">
             Cancel
           </sui-button>
           <sui-button
@@ -133,7 +143,7 @@ import { ProjectSummaryDto } from '@codeheroes/types';
 })
 export class EditProjectModalComponent implements OnInit {
   readonly project = input.required<ProjectSummaryDto>();
-  readonly cancel = output<void>();
+  readonly cancelled = output<void>();
   readonly save = output<string>();
 
   name = '';
@@ -150,7 +160,7 @@ export class EditProjectModalComponent implements OnInit {
 
   onOverlayClick(event: MouseEvent): void {
     if ((event.target as HTMLElement).classList.contains('overlay')) {
-      this.cancel.emit();
+      this.cancelled.emit();
     }
   }
 }

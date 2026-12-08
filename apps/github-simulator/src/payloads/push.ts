@@ -14,7 +14,7 @@ export function buildPushPayload(config: Config, options: PushOptions = {}) {
   const timestamp = getCurrentTimestamp();
 
   const commits = [];
-  let beforeSha = generateSha();
+  const beforeSha = generateSha();
   let afterSha = beforeSha;
 
   for (let i = 0; i < commitCount; i++) {

@@ -5,22 +5,33 @@ import { UnmatchedEvent, UserDto } from '@codeheroes/types';
 import { UsersService } from '../../../core/services/users.service';
 import { UnmatchedEventsService } from '../../../core/services/unmatched-events.service';
 import { switchMap } from 'rxjs';
+import { FocusOnOpenDirective } from '../../../shared/focus-on-open.directive';
 
 @Component({
   selector: 'admin-link-to-user-modal',
   standalone: true,
-  imports: [FormsModule, SuiButtonComponent],
+  imports: [FormsModule, SuiButtonComponent, FocusOnOpenDirective],
   template: `
-    <div class="modal-overlay" (click)="closed.emit()">
-      <div class="modal-card" (click)="$event.stopPropagation()">
-        <h2 class="modal-title">Link to User</h2>
+    <div
+      class="modal-overlay"
+      adminFocusOnOpen
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="link-to-user-title"
+      tabindex="-1"
+      (click)="$event.target === $event.currentTarget && closed.emit()"
+      (keydown.escape)="closed.emit()"
+    >
+      <div class="modal-card">
+        <h2 id="link-to-user-title" class="modal-title">Link to User</h2>
         <p class="modal-subtitle">
           Link {{ event.externalUserName || event.externalUserId }} to an existing user
         </p>
 
         <div class="form-group">
-          <label class="form-label">Search Users</label>
+          <label class="form-label" for="link-to-user-search">Search Users</label>
           <input
+            id="link-to-user-search"
             class="form-input"
             type="text"
             placeholder="Type to search..."
@@ -39,7 +50,12 @@ import { switchMap } from 'rxjs';
               <div
                 class="user-option"
                 [class.user-option--selected]="selectedUserId() === user.id"
+                role="button"
+                tabindex="0"
+                [attr.aria-pressed]="selectedUserId() === user.id"
                 (click)="selectUser(user.id)"
+                (keydown.enter)="selectUser(user.id)"
+                (keydown.space)="$event.preventDefault(); selectUser(user.id)"
               >
                 <div class="user-option-avatar">
                   {{ (user.name || user.displayName)?.charAt(0)?.toUpperCase() || '?' }}

@@ -5,6 +5,7 @@
     "module": "commonjs",
     "types": ["node"],
     "target": "es2020",
+    "lib": ["es2022"],
     "resolveJsonModule": true
   },
   "include": ["src/**/*.ts"],
