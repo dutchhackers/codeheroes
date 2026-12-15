@@ -110,7 +110,7 @@ jobs:
           fetch-depth: 0 # nx affected needs origin/main
           persist-credentials: false # no git credentials in the checkout
 
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
 
@@ -196,7 +196,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
 
