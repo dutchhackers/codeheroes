@@ -36,7 +36,7 @@
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "express": "^4.22.3",
     "express-rate-limit": "^8.7.6",
-    "firebase": "^13.5.0",
+    "firebase": "^13.5.1",
     "firebase-admin": "^14.6.0",
     "firebase-functions": "^7.4.0",
     "helmet": "^9.0.0",
