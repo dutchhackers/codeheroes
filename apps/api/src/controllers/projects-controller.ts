@@ -231,7 +231,7 @@ router.delete('/:id', adminMiddleware, async (req, res) => {
 });
 
 // GET /projects/:id/stats/daily/:dayId? — daily stats (default: today)
-router.get('/:id/stats/daily/:dayId?', async (req, res) => {
+router.get('/:id/stats/daily{/:dayId}', async (req, res) => {
   logger.debug('GET /projects/:id/stats/daily', req.params);
 
   try {
@@ -253,7 +253,7 @@ router.get('/:id/stats/daily/:dayId?', async (req, res) => {
 });
 
 // GET /projects/:id/stats/weekly/:weekId? — weekly stats (default: current week)
-router.get('/:id/stats/weekly/:weekId?', async (req, res) => {
+router.get('/:id/stats/weekly{/:weekId}', async (req, res) => {
   logger.debug('GET /projects/:id/stats/weekly', req.params);
 
   try {

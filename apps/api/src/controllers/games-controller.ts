@@ -5,7 +5,7 @@ import * as express from "express";
 
 const router = express.Router();
 
-router.get("/:id?", async (req, res) => {
+router.get("{/:id}", async (req, res) => {
   logger.debug("Get games", req.params);
 
   res.json({ message: req.path });

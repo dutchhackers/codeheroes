@@ -199,7 +199,7 @@ async function getProjectXpLeaderboard(
 }
 
 // Weekly project leaderboard endpoint
-router.get('/projects/week/:weekId?', async (req, res) => {
+router.get('/projects/week{/:weekId}', async (req, res) => {
   const weekId = req.params.weekId;
   logger.debug(`GET /leaderboards/projects/week${weekId ? `/${weekId}` : ''}`);
 
@@ -213,7 +213,7 @@ router.get('/projects/week/:weekId?', async (req, res) => {
 });
 
 // Daily project leaderboard endpoint
-router.get('/projects/day/:dayId?', async (req, res) => {
+router.get('/projects/day{/:dayId}', async (req, res) => {
   const dayId = req.params.dayId;
   logger.debug(`GET /leaderboards/projects/day${dayId ? `/${dayId}` : ''}`);
 
@@ -246,7 +246,7 @@ function applyDimensionFilters(
 }
 
 // Weekly leaderboard endpoint
-router.get('/week/:weekId?', async (req, res) => {
+router.get('/week{/:weekId}', async (req, res) => {
   const weekId = req.params.weekId;
   const includeZeroXp = req.query.includeZeroXp === 'true';
   const userType = req.query.userType as string | undefined;
@@ -270,7 +270,7 @@ router.get('/week/:weekId?', async (req, res) => {
 });
 
 // Daily leaderboard endpoint
-router.get('/day/:dayId?', async (req, res) => {
+router.get('/day{/:dayId}', async (req, res) => {
   const dayId = req.params.dayId;
   const includeZeroXp = req.query.includeZeroXp === 'true';
   const userType = req.query.userType as string | undefined;
