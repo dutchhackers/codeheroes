@@ -1,7 +1,11 @@
 import { logger } from '@codeheroes/common';
 import { NextFunction, Request, Response } from 'express';
 
-export async function adminMiddleware(req: Request, res: Response, next: NextFunction): Promise<void> {
+/**
+ * Generic over the route parameters so that a route using this middleware keeps the parameter
+ * types Express infers from its path, instead of falling back to `ParamsDictionary`.
+ */
+export async function adminMiddleware<P>(req: Request<P>, res: Response, next: NextFunction): Promise<void> {
   const user = req.user;
 
   if (!user) {

@@ -154,7 +154,8 @@ router.get('/:userId/connected-accounts', async (req, res) => {
  */
 router.post('/:userId/connect-github', async (req, res) => {
   const { userId } = req.params;
-  const { code } = req.body;
+  // Express 5 leaves req.body undefined when no body parser matched (e.g. no Content-Type)
+  const { code } = req.body ?? {};
 
   if (!code) {
     res.status(400).json({ error: 'Missing code' });

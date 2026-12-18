@@ -2,7 +2,7 @@ import * as express from 'express';
 
 const router = express.Router();
 
-router.get('/:id?', async (req, res) => {
+router.get('{/:id}', async (req, res) => {
   // const characterService = new CharacterService();
   // const id = req.params.id;
   // if (id) {
