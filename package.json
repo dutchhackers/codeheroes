@@ -85,7 +85,7 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
     "firebase-functions-test": "^4.0.0",
-    "firebase-tools": "^15.40.0",
+    "firebase-tools": "^16.0.1",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "30.5.2",
     "jest-environment-node": "30.5.2",
