@@ -43,7 +43,8 @@ A monorepo project built with [Nx](https://nx.dev) workspace architecture.
 ## Prerequisites
 
 - Node.js
-- Firebase CLI: `npm install -g firebase-tools`
+- Firebase CLI 16 or later: `npm install -g firebase-tools`
+- Java 25 or later on your `PATH` (required by the Firebase emulators)
 - NX CLI: `npm install -g nx`
 
 ## Getting Started
