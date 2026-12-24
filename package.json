@@ -71,7 +71,7 @@
     "@schematics/angular": "22.3.2",
     "@simondotm/nx-firebase": "^22.3.3",
     "@swc-node/register": "~1.12.1",
-    "@swc/core": "~1.16.31",
+    "@swc/core": "~1.16.32",
     "@swc/helpers": "^0.5.24",
     "@types/express": "^5.0.6",
     "@types/jest": "30.0.0",
