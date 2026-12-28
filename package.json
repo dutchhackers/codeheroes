@@ -14,7 +14,7 @@
   "private": true,
   "dependencies": {
     "@angular/animations": "22.3.4",
-    "@angular/cdk": "22.3.4",
+    "@angular/cdk": "22.3.5",
     "@angular/common": "22.3.4",
     "@angular/compiler": "22.3.4",
     "@angular/core": "22.3.4",
@@ -29,7 +29,7 @@
     "@stride-ui/theme-framna": "^0.7.0",
     "@tailwindcss/postcss": "^4.3.5",
     "angular-svg-icon": "^19.1.1",
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "class-transformer": "^0.5.1",
     "date-fns": "^4.4.0",
     "echarts": "^6.1.0",
